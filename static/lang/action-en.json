@@ -505,6 +505,10 @@
                     "Description": "{actor} grips their {weapon} with two hands.",
                     "Title": "Change Grip (2H)"
                 },
+				"CriticalFusion": {
+                    "Description": "{actor} adjusts their {weapon} to change their critical fusion effect.",
+                    "Title": "Critical Fusion"
+                },
                 "Modular": {
                     "Description": "{actor} adjusts their {weapon} to deal {damageType} damage.",
                     "Title": "Modular"

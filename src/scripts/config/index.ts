@@ -75,6 +75,7 @@ import {
     weaponTraits,
 } from "./traits.ts";
 import { USAGES } from "./usage.ts";
+import { CriticalFusionTypes } from "../../module/item/weapon/data.ts";
 
 export type StatusEffectIconTheme = "default" | "blackWhite";
 
@@ -219,6 +220,12 @@ const meleeWeaponGroups: Record<MeleeWeaponGroup, string> = {
     shield: "PF2E.WeaponGroupShield",
     spear: "PF2E.WeaponGroupSpear",
     sword: "PF2E.WeaponGroupSword",
+};
+
+const criticalFusionTypes: Record<CriticalFusionTypes, string> = {
+    none: "PF2E.CriticalFusionNone",
+    firearm: "PF2E.CriticalFusionFirearm",
+    damage: "PF2E.CriticalFusionDamage",
 };
 
 const weaponGroups: Record<WeaponGroup, string> = {
@@ -419,6 +426,7 @@ export const PF2ECONFIG = {
     weaknessTypes,
     weaponCategories,
     weaponGroups,
+    criticalFusionTypes,
 
     meleeWeaponGroups,
 

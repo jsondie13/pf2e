@@ -12,7 +12,7 @@ import { CharacterPF2e } from "./document.ts";
 interface AuxiliaryInteractParams {
     weapon: WeaponPF2e<CharacterPF2e>;
     action: "interact";
-    annotation: "draw" | "grip" | "modular" | "pick-up" | "retrieve" | "sheathe";
+    annotation: "draw" | "grip" | "modular" | "critical-fusion" | "pick-up" | "retrieve" | "sheathe";
     hands?: ZeroToTwo;
 }
 
@@ -82,6 +82,8 @@ class WeaponAuxiliaryAction {
                     return [1, "worn", annotation];
                 case "modular":
                     return [1, null, annotation];
+                case "critical-fusion":
+                    return [0, null, annotation];
                 case "drop":
                     return [0, "dropped", annotation];
                 case "tower-shield": {
@@ -121,13 +123,20 @@ class WeaponAuxiliaryAction {
                 R.pick(CONFIG.PF2E.damageTypes, toggles.modular.options),
                 [toggles.modular.selected ?? []].flat(),
             );
+        } else if (this.annotation === "critical-fusion") {
+            const toggles = this.weapon.system.traits.toggles;
+            return createSheetOptions(
+                R.pick(CONFIG.PF2E.criticalFusionTypes, toggles.criticalFusion.options),
+                [toggles.criticalFusion.selected ?? []].flat(),
+            );
         }
+
         return null;
     }
 
     /**
      * Execute an auxiliary action.
-     * [options.selection] A choice of some kind: currently only has meaning for modular trait toggling
+     * [options.selection] A choice of some kind
      */
     async execute({ selection = null }: { selection?: string | null } = {}): Promise<void> {
         const { actor, weapon } = this;
@@ -137,6 +146,9 @@ class WeaponAuxiliaryAction {
             await actor.changeCarryType(this.weapon, { carryType: this.carryType, handsHeld: this.hands ?? 0 });
         } else if (selection && tupleHasValue(weapon.system.traits.toggles.modular.options, selection)) {
             const updated = await weapon.system.traits.toggles.update({ trait: "modular", selected: selection });
+            if (!updated) return;
+        } else if (selection && tupleHasValue(weapon.system.traits.toggles.criticalFusion.options, selection)) {
+            const updated = await weapon.system.traits.toggles.update({ trait: "critical-fusion", selected: selection });
             if (!updated) return;
         } else if (this.action === "raise-a-shield") {
             // Apply Effect: Raise a Shield

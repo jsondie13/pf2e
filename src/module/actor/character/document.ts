@@ -1244,6 +1244,11 @@ class CharacterPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e
         if (weapon.system.traits.toggles.modular.options.length > 0) {
             auxiliaryActions.push(new WeaponAuxiliaryAction({ weapon, action: "interact", annotation: "modular" }));
         }
+
+        if (weapon.system.traits.toggles.criticalFusion.options.length > 0) {
+            auxiliaryActions.push(new WeaponAuxiliaryAction({ weapon, action: "interact", annotation: "critical-fusion" }));
+        }
+        
         if (weapon.isEquipped) {
             if (traitsArray.includes("parry") && !this.rollOptions.all["self:effect:parry"]) {
                 auxiliaryActions.push(new WeaponAuxiliaryAction({ weapon, action: "parry" }));

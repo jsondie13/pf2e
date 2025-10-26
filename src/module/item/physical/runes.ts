@@ -1835,7 +1835,7 @@ const WEAPON_PROPERTY_RUNES: { [T in WeaponPropertyRuneType]: WeaponPropertyRune
                 },
                 {
                     outcome: ["criticalSuccess"],
-                    predicate: [{ or: ["item:group:brawling", "item:group:firearm"] }],
+                    predicate: ["item:group:brawling"],
                     title: "PF2E.WeaponPropertyRune.grievous.Name",
                     text: "PF2E.WeaponPropertyRune.grievous.Note.Brawling",
                 },
@@ -1856,6 +1856,12 @@ const WEAPON_PROPERTY_RUNES: { [T in WeaponPropertyRuneType]: WeaponPropertyRune
                     predicate: ["item:group:flail"],
                     title: "PF2E.WeaponPropertyRune.grievous.Name",
                     text: "PF2E.WeaponPropertyRune.grievous.Note.Flail",
+                },
+                {
+                    outcome: ["criticalSuccess"],
+                    predicate: ["item:group:firearm"],
+                    title: "PF2E.WeaponPropertyRune.grievous.Name",
+                    text: "PF2E.WeaponPropertyRune.grievous.Note.Firearm",
                 },
                 {
                     outcome: ["criticalSuccess"],

@@ -80,6 +80,13 @@ class StrikeRuleElement extends RuleElement<StrikeSchema> {
                         choices: CONFIG.PF2E.damageTypes,
                         initial: null,
                     }),
+                    criticalFusion: new fields.StringField({
+                        required: true,
+                        blank: false,
+                        nullable: true,
+                        choices: CONFIG.PF2E.criticalFusionTypes,
+                        initial: null,
+                    }),
                     versatile: new fields.StringField({
                         required: true,
                         blank: false,
@@ -88,7 +95,7 @@ class StrikeRuleElement extends RuleElement<StrikeSchema> {
                         initial: null,
                     }),
                 },
-                { required: true, nullable: false, initial: { modular: null, versatile: null } },
+                { required: true, nullable: false, initial: { modular: null, versatile: null, criticalFusion: null } },
             ),
             otherTags: new fields.ArrayField(
                 new fields.StringField({ required: true, blank: false, choices: CONFIG.PF2E.otherWeaponTags }),
@@ -289,7 +296,7 @@ class StrikeRuleElement extends RuleElement<StrikeSchema> {
         return weapon;
     }
 
-    /** Toggle the modular or versatile trait of this strike's weapon */
+    /** Toggle the modular, versatile, or critical-fusion trait of this strike's weapon */
     async toggleTrait({ trait, selected }: UpdateToggleParams): Promise<void> {
         const ruleSources = fu.deepClone(this.item._source.system.rules);
         const rule: StrikeSource | undefined = ruleSources.at(this.sourceIndex ?? NaN);
@@ -408,8 +415,8 @@ interface StrikeSource extends RuleElementSource {
 }
 
 interface UpdateToggleParams {
-    trait: "modular" | "versatile";
-    selected: DamageType | null;
+    trait: "modular" | "versatile" | "critical-fusion";
+    selected: any | null;
 }
 
 export { StrikeRuleElement };

@@ -15,7 +15,7 @@ export class Migration919WeaponToggleStructure extends MigrationBase {
 
     override async updateItem(source: ItemSourcePF2e): Promise<void> {
         if (source.type === "weapon" && source.system.traits.toggles) {
-            for (const trait of ["modular", "versatile"] as const) {
+            for (const trait of ["modular", "versatile","criticalFusion"] as const) {
                 this.#updateToggle(source.system.traits.toggles[trait]);
             }
         } else if (source.type === "shield" && source.system.traits.integrated) {

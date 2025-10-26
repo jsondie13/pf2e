@@ -1179,6 +1179,9 @@
         "CritSuccess": "<strong>Critical Success</strong>",
         "CriticalDamageLabel": "Critical",
         "CriticalFumbleCardButtonTitle": "Draw a Critical Fumble Card",
+		"CriticalFusionDamage": "Extra Damage",
+		"CriticalFusionFirearm": "Firearm Critical",
+		"CriticalFusionNone": "Default Critical",
         "CriticalHitCardButtonTitle": "Draw a Critical Hit Card",
         "CurrencyAbbreviations": {
             "cp": "cp",

@@ -98,6 +98,7 @@ interface WeaponTraitsSource extends PhysicalItemTraits<WeaponTrait> {
         doubleBarrel?: { selected: boolean };
         modular?: { selected: DamageType | null };
         versatile?: { selected: DamageType | null };
+        criticalFusion?: { selected: CriticalFusionTypes | null };
     };
 }
 
@@ -160,6 +161,11 @@ interface WeaponSystemData
     stackGroup: null;
 }
 
+/** The extra critical choices when using a critical fusion weapon  */
+const CRITICAL_FUSION_TYPE = ["none","firearm","damage"] as const;
+
+type CriticalFusionTypes = (typeof CRITICAL_FUSION_TYPE)[number];
+
 type SourceOmission = "apex" | "bulk" | "description" | "hp" | "identification" | "price" | "temporary";
 
 type WeaponUsageDetails = UsageDetails & Required<WeaponSystemSource["usage"]>;
@@ -182,11 +188,16 @@ interface ComboWeaponMeleeUsage {
     damage: { type: DamageType; die: DamageDieSize };
     group: MeleeWeaponGroup;
     traits?: WeaponTrait[];
-    traitToggles?: { modular: DamageType | null; versatile: DamageType | null };
+    traitToggles?: { modular: DamageType | null; versatile: DamageType | null; criticalFusion: CriticalFusionTypes | null };
+}
+
+export {
+    CRITICAL_FUSION_TYPE,
 }
 
 export type {
     ComboWeaponMeleeUsage,
+    CriticalFusionTypes,
     SpecificWeaponData,
     WeaponDamage,
     WeaponFlags,

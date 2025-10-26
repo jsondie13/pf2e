@@ -4,6 +4,7 @@ import { nextDamageDieSize } from "@system/damage/helpers.ts";
 import type { DamageType } from "@system/damage/types.ts";
 import { objectHasKey, tupleHasValue } from "@util";
 import { upgradeWeaponTrait } from "./helpers.ts";
+import { CriticalFusionTypes } from "./data.ts";
 
 /** A helper class to handle toggleable weapon traits */
 class WeaponTraitToggles {
@@ -37,6 +38,17 @@ class WeaponTraitToggles {
               options.includes(weapon.system.damage.damageType)
               ? weapon.system.damage.damageType
               : null;
+
+        return { options, selected };
+    }
+
+    get criticalFusion(): { options: CriticalFusionTypes[]; selected: CriticalFusionTypes | null } {
+        // const weapon = this.parent;
+        const weapon = this.parent;
+        const hasTrait = weapon.system.traits.value.includes("critical-fusion");
+        let options: CriticalFusionTypes[] = ["none", "firearm", "damage"];
+        const sourceSelection = this.parent._source.system.traits.toggles?.criticalFusion?.selected ?? null;
+        const selected = hasTrait && tupleHasValue(options, sourceSelection) ? sourceSelection : null;
 
         return { options, selected };
     }
@@ -100,7 +112,7 @@ class WeaponTraitToggles {
         const actor = weapon.actor;
         if (!actor?.isOfType("character")) return false;
 
-        const property = trait === "double-barrel" ? "doubleBarrel" : trait;
+        const property = trait === "double-barrel" ? "doubleBarrel" : (trait === "critical-fusion" ? "criticalFusion" : trait);
         const current = this[property].selected;
         if (current === selected) return false;
 
@@ -130,6 +142,11 @@ interface ToggleModularVersatileParams {
     selected: DamageType | null;
 }
 
-type ToggleWeaponTraitParams = ToggleDoubleBarrelParams | ToggleModularVersatileParams;
+interface ToggleCriticalFusionParams {
+    trait: "critical-fusion";
+    selected: CriticalFusionTypes | null;
+}
+
+type ToggleWeaponTraitParams = ToggleDoubleBarrelParams | ToggleModularVersatileParams | ToggleCriticalFusionParams;
 
 export { WeaponTraitToggles };

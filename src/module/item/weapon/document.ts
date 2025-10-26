@@ -378,7 +378,7 @@ class WeaponPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Ph
         // Ensure presence of traits array on melee usage if not have been added yet
         if (this.system.meleeUsage) {
             this.system.meleeUsage.traits ??= [];
-            this.system.meleeUsage.traitToggles ??= { modular: null, versatile: null };
+            this.system.meleeUsage.traitToggles ??= { modular: null, versatile: null, criticalFusion: null };
         }
 
         // Lazy-load toggleable traits
@@ -581,11 +581,12 @@ class WeaponPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Ph
     /** Generate a clone of this combination weapon with its melee usage overlain, or `null` if not applicable */
     private toMeleeUsage(): this | null {
         const meleeUsage = this.system.meleeUsage;
-        if (!meleeUsage || this.flags.pf2e.comboMeleeUsage) return null;
+        if (!meleeUsage || this.flags.pf2e.comboMeleeUsage || !meleeUsage.damage) return null;
 
         const traitToggles = {
             module: { selected: meleeUsage.traitToggles.modular },
             versatile: { selected: meleeUsage.traitToggles.versatile },
+            criticalFusion: { selected: meleeUsage.traitToggles.criticalFusion },
         };
 
         const overlay: DeepPartial<WeaponSource> = {
